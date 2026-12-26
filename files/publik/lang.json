@@ -1,0 +1,12 @@
+{
+  "id": {
+    "login": "Masuk",
+    "token": "Masukkan token",
+    "success": "Login berhasil"
+  },
+  "en": {
+    "login": "Sign in",
+    "token": "Enter your token",
+    "success": "Login successful"
+  }
+}
