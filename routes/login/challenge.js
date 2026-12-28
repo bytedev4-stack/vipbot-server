@@ -1,4 +1,2 @@
 // POST /login/challenge
-import { challengeHandler } from "../../lib/auth.js";
-
-export default challengeHandler("login");
+export { loginChallenge as default } from "../../lib/auth.js";
