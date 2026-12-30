@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
-import { ApiError, getHeader, limit, requireEnv, rpc } from "../../lib/core.js";
+import { ApiError, getHeader, limit, rpc } from "../../lib/core.js";
+import { signResponse } from "../../lib/guard.js";
 import { publicLicense } from "../../lib/auth.js";
 
 // File data untuk script. Hash-nya ikut ditandatangani, sehingga script menolak isi yang diubah.
@@ -12,18 +13,6 @@ async function hashDataFiles() {
 		return [name, crypto.createHash("sha256").update(data).digest("hex")];
 	}));
 	return Object.fromEntries(entries);
-}
-
-/**
- * Menandatangani jawaban lisensi (RSA-SHA256) agar client dapat menolak jawaban palsu.
- * RSA dipilih karena verifikasinya cukup ringan untuk Lua murni di GameGuardian.
- */
-function signResponse(payload) {
-	const key = crypto.createPrivateKey({
-		key: Buffer.from(requireEnv("RESPONSE_SIGNING_KEY"), "base64"), format: "der", type: "pkcs8",
-	});
-	const signed = JSON.stringify(payload);
-	return { signed, signature: crypto.sign("sha256", Buffer.from(signed, "utf8"), key).toString("hex") };
 }
 
 // GET /license/validate

@@ -1,4 +1,4 @@
-import { ApiError, assertDbOk, getUserAgent, limit, rpc } from "../../lib/core.js";
+import { ApiError, assertDbOk, audit, getUserAgent, limit, requestInfo, rpc } from "../../lib/core.js";
 import { issueToken, verifyToken } from "../../lib/auth.js";
 import { date } from "../../lib/telegram.js";
 
@@ -20,6 +20,12 @@ export default async function ({ req, body, ip, cfg }) {
 		});
 	}
 	const s = assertDbOk(result, { invalid: "TOKEN_INVALID", expired: "TOKEN_EXPIRED", revoked: "SESSION_REVOKED", ua_mismatch: "DEVICE_UNKNOWN" });
+	await audit("session_refresh", {
+		account: s.account_id ?? s.account?.id ?? null,
+		device: s.device_id ?? null,
+		ip,
+		detail: { ...requestInfo(req), access_expires_at: s.access_expires_at, refresh_expires_at: s.refresh_expires_at },
+	}).catch((err) => console.error("audit:", err?.message));
 	return {
 		code: "TOKEN_REFRESHED",
 		message: "Token diperbarui",

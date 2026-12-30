@@ -32,7 +32,16 @@ export default async function ({ req, body, ip }) {
 		await audit("device_registered", { account: account.id, device: deviceId, ip, detail: requestInfo(req) });
 		await notifyNewDevice({ req, accountId: account.id, deviceId });
 	}
-	await audit("login_ok", { account: account.id, device: deviceId, ip, detail: requestInfo(req) });
+	await audit("login_ok", {
+		account: account.id, device: deviceId, ip,
+		detail: {
+			...requestInfo(req),
+			session_id: s.session_id,
+			access_expires_at: s.access_expires_at,
+			refresh_expires_at: s.refresh_expires_at,
+			device_label: bound.label ?? deviceName(getUserAgent(req)),
+		},
+	});
 	await notifyLogin({ req, accountId: account.id, token, deviceId, session: s });
 
 	return {
