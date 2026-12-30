@@ -1,0 +1,19 @@
+{
+  "nativeRva": {
+    "init": "0x10",
+    "run": "0x20"
+  },
+  "common": {
+    "classHeader": "0x10",
+    "dictEntries": "0x18",
+    "attrContainer": "0x38",
+    "skillContainer": "0x88",
+    "skillElementPtr": "0x50"
+  },
+  "skillConfig": {
+    "field_0xe0": "0xe0",
+    "field_0xe4": "0xe4",
+    "field_0xf0": "0xf0"
+  },
+  "staticFieldsOffset": "0xA8"
+}

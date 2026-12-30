@@ -1,0 +1,46 @@
+{
+  "safe": {
+    "kdaSelf": {
+      "kill": 8,
+      "death": 1,
+      "assist": 6,
+      "gold": 800,
+      "levelLimit": 15,
+      "levelMax": false,
+      "isAutoRun": true
+    },
+    "statisticSelf": {
+      "dealtDamage": 45000,
+      "damageReceived": 20000,
+      "towerDamage": 8000,
+      "doubleKill": 2,
+      "tripleKill": 1,
+      "maniac": 0,
+      "savage": 0,
+      "legendary": false,
+      "isAutoRun": true
+    }
+  },
+  "brutal": {
+    "kdaSelf": {
+      "kill": 25,
+      "death": 0,
+      "assist": 10,
+      "gold": 2000,
+      "levelLimit": 15,
+      "levelMax": true,
+      "isAutoRun": true
+    },
+    "statisticSelf": {
+      "dealtDamage": 150000,
+      "damageReceived": 10000,
+      "towerDamage": 45000,
+      "doubleKill": 5,
+      "tripleKill": 3,
+      "maniac": 2,
+      "savage": 1,
+      "legendary": true,
+      "isAutoRun": true
+    }
+  }
+}
